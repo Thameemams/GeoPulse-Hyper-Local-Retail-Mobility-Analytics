@@ -62,5 +62,26 @@ Without granular, time-aware mobility data, expanding retail chains face two cri
 * The dataset is consistent throughout.
 * Range index: 0 to 999, 1000 entries
 * Datatype issues are found.
-* Memory usage: 110.5+ KB. 
+* Memory usage: 110.5+ KB.
+
+## Summary Statistics of Numerical Features
+
+The table below summarizes the distribution of the four primary numerical features across **1,000 mobile GPS ping records** in `df_master`:
+
+| Metric | `latitude` | `longitude` | `horizontal_accuracy` (m) | `distance_to_store_meters` (m) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Count** | 1,000 | 1,000 | 1,000 | 1,000 |
+| **Mean** | 40.749215 | -73.984744 | 8.50 m | 1,552.00 m |
+| **Std. Dev.** | 0.011539 | 0.012180 | 3.75 m | 877.89 m |
+| **Min** | 40.709922 | -74.020713 | 2.00 m | 43.10 m |
+| **25% (Q1)** | 40.741478 | -73.993245 | 5.30 m | 893.65 m |
+| **50% (Median)** | 40.749250 | -73.984855 | 8.40 m | 1,425.65 m |
+| **75% (Q3)** | 40.756597 | -73.976849 | 11.60 m | 2,111.53 m |
+| **Max** | 40.785764 | -73.939195 | 15.00 m | 5,227.20 m |
+
+### Key Takeaways
+
+* **Spatial Footprint (`latitude` & `longitude`):** Pings center around Midtown Manhattan (`40.7492° N, -73.9847° W`) with standard deviations of `0.0115°` and `0.0122°` (roughly `1.28 km` north-south and `1.03 km` east-west), spanning `40.7099°` to `40.7858°` latitude and `-74.0207°` to `-73.9392°` longitude.
+* **GPS Signal Reliability (`horizontal_accuracy`):** Accuracy ranges from `2.0 m` to `15.0 m` (mean `8.50 m`, median `8.40 m`, std `3.75 m`), keeping location noise within street-level bounds for spatial joins.
+* **Store Proximity & Catchment Spread (`distance_to_store_meters`):** Distances span `43.10 m` to `5,227.20 m` with a mean of `1,552.00 m` and median of `1,425.65 m` (std `877.89 m`). Because Q1 is `893.65 m`, most pings sit beyond a `500.0 m` walking catchment, highlighting why `is_within_catchment` is needed to isolate local store footfall from broader city movement.  
   
