@@ -79,7 +79,7 @@ The table below summarizes the distribution of the four primary numerical featur
 | **75% (Q3)** | 40.756597 | -73.976849 | 11.60 m | 2,111.53 m |
 | **Max** | 40.785764 | -73.939195 | 15.00 m | 5,227.20 m |
 
-### Key Takeaways
+### Key Takeaways:
 
 * **Spatial Footprint (`latitude` & `longitude`):** Pings center around Midtown Manhattan (`40.7492° N, -73.9847° W`) with standard deviations of `0.0115°` and `0.0122°` (roughly `1.28 km` north-south and `1.03 km` east-west), spanning `40.7099°` to `40.7858°` latitude and `-74.0207°` to `-73.9392°` longitude.
 * **GPS Signal Reliability (`horizontal_accuracy`):** Accuracy ranges from `2.0 m` to `15.0 m` (mean `8.50 m`, median `8.40 m`, std `3.75 m`), keeping location noise within street-level bounds for spatial joins.
