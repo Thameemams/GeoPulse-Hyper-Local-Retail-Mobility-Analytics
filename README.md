@@ -84,4 +84,14 @@ The table below summarizes the distribution of the four primary numerical featur
 * **Spatial Footprint (`latitude` & `longitude`):** Pings center around Midtown Manhattan (`40.7492° N, -73.9847° W`) with standard deviations of `0.0115°` and `0.0122°` (roughly `1.28 km` north-south and `1.03 km` east-west), spanning `40.7099°` to `40.7858°` latitude and `-74.0207°` to `-73.9392°` longitude.
 * **GPS Signal Reliability (`horizontal_accuracy`):** Accuracy ranges from `2.0 m` to `15.0 m` (mean `8.50 m`, median `8.40 m`, std `3.75 m`), keeping location noise within street-level bounds for spatial joins.
 * **Store Proximity & Catchment Spread (`distance_to_store_meters`):** Distances span `43.10 m` to `5,227.20 m` with a mean of `1,552.00 m` and median of `1,425.65 m` (std `877.89 m`). Because Q1 is `893.65 m`, most pings sit beyond a `500.0 m` walking catchment, highlighting why `is_within_catchment` is needed to isolate local store footfall from broader city movement.  
+
+## ⚙️ Data Preprocessing & Pipeline Workflow
+
+- **Dataset Synthesis & Enrichment:** Generated 1,000 mobility GPS pings across 50 devices in Midtown/Flatiron (`geo_pulse_master_dataset.csv`, 15 features), enriched with commercial zoning attributes, nearest store proximity, distance in meters, and a walking catchment flag.
+- **Deduplication & Null Handling:** Cleaned duplicate records by `ping_id`, pruned entries missing critical identifiers or coordinates, and validated 0 remaining missing values across all rows.
+- **Schema & Data Type Optimization:** Converted `timestamp` to `datetime64[ns]`, mapped identifiers to string primitives, cast spatial metrics to `float64`, and converted low-cardinality store and zoning tags to optimized `category` dtypes.
+- **Spatial Bounds & Precision Filtering:** Filtered out low-precision GPS pings (`horizontal_accuracy` > 20m), validated latitude/longitude bounds, and enforced non-negative distance metrics.
+- **Catchment & Field Standardization:** Uniformly trimmed whitespace, uppercased store statuses (`EXISTING`: 545, `PROPOSED`: 455), and recalculated a strict 500m walking radius catchment flag (`True`: 97 pings / 9.7%).
+- **Temporal Feature Engineering:** Extracted `event_date`, `event_hour` (6 AM – 10 PM), hourly `hour_bucket`, and segmented activity into commuter windows (`Morning Commute`, `Midday`, `Evening Rush`, `Off-Peak`).
+- **Sorting & Export Pipeline:** Chronologically sorted pings by `device_id` and `timestamp`, exported the cleaned master set (`geo_pulse_cleaned_dataset.csv`), and isolated active catchment traffic for downstream footfall analytics.
   
