@@ -94,4 +94,12 @@ The table below summarizes the distribution of the four primary numerical featur
 - **Catchment & Field Standardization:** Uniformly trimmed whitespace, uppercased store statuses (`EXISTING`: 545, `PROPOSED`: 455), and recalculated a strict 500m walking radius catchment flag (`True`: 97 pings / 9.7%).
 - **Temporal Feature Engineering:** Extracted `event_date`, `event_hour` (6 AM – 10 PM), hourly `hour_bucket`, and segmented activity into commuter windows (`Morning Commute`, `Midday`, `Evening Rush`, `Off-Peak`).
 - **Sorting & Export Pipeline:** Chronologically sorted pings by `device_id` and `timestamp`, exported the cleaned master set (`geo_pulse_cleaned_dataset.csv`), and isolated active catchment traffic for downstream footfall analytics.
-  
+
+# TASK III
+## Exploratory Data Analysis
+
+# TASK IV
+## 📊 Executive Power BI Dashboard & Visual Analytics
+
+# TASK V
+## Summary & Recommendations
