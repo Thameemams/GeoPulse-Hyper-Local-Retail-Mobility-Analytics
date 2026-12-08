@@ -97,6 +97,29 @@ The table below summarizes the distribution of the four primary numerical featur
 
 # TASK III
 ## Exploratory Data Analysis
+<!-- ========================================== -->
+<!-- SECTION: EXPLORATORY DATA ANALYSIS & INSIGHTS -->
+<!-- ========================================== -->
+
+## 📊 Exploratory Data Analysis & Strategic Insights
+
+GeoPulse shifts location analytics from static census boundaries to real-time, time-aware mobility data. Below is the empirical evaluation of pedestrian movement across Midtown South and Flatiron, NYC.
+
+---
+
+### 1. Mobility Data Quality & Precision Baseline
+
+| Metric | Output Value | Strategic Significance |
+| :--- | :--- | :--- |
+| **Total Mobility Pings** | `1,000` | Analyzed across 50 unique device identifiers (`device_id`). |
+| **Mean GPS Accuracy** | `8.5 m` | Ranging from 2.0 m to 15.0 m (all pings $\le 20.0\text{ m}$). |
+| **High-Precision Hotspot** | `5.1 m` | 272 pings in Flatiron achieved sub-6m accuracy for micro-spatial modeling. |
+
+---
+
+### 2. Catchment Analysis (500m Walking Radius)
+
+Relying on aggregate neighborhood footfall often overestimates active store visits. GeoPulse filters strictly by `is_within_catchment == True` ($\le 500\text{ m}$) to evaluate true foot traffic conversion potential.
 
 # TASK IV
 ## 📊 Executive Power BI Dashboard & Visual Analytics
