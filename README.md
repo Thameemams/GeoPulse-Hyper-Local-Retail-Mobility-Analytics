@@ -96,11 +96,6 @@ The table below summarizes the distribution of the four primary numerical featur
 - **Sorting & Export Pipeline:** Chronologically sorted pings by `device_id` and `timestamp`, exported the cleaned master set (`geo_pulse_cleaned_dataset.csv`), and isolated active catchment traffic for downstream footfall analytics.
 
 # TASK III
-## Exploratory Data Analysis
-<!-- ========================================== -->
-<!-- SECTION: EXPLORATORY DATA ANALYSIS & INSIGHTS -->
-<!-- ========================================== -->
-
 ## 📊 Exploratory Data Analysis & Strategic Insights
 
 GeoPulse shifts location analytics from static census boundaries to real-time, time-aware mobility data. Below is the empirical evaluation of pedestrian movement across Midtown South and Flatiron, NYC.
