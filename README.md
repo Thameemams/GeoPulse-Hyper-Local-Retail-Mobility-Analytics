@@ -116,6 +116,53 @@ GeoPulse shifts location analytics from static census boundaries to real-time, t
 
 Relying on aggregate neighborhood footfall often overestimates active store visits. GeoPulse filters strictly by `is_within_catchment == True` ($\le 500\text{ m}$) to evaluate true foot traffic conversion potential.
 
+### 3. Spatial Allocation & Cannibalization Risk Assessment
+
+To mitigate intra-brand cannibalization between existing outlets and prospective expansions, pings were evaluated against both store locations:
+
+* **Store A — 5th Ave** (`EXISTING`)
+* **Store B — Proposed 6th Ave** (`PROPOSED`)
+
+#### Store Comparison Summary
+
+| Store Location | Status | Proximity Share | Within 500m Catchment | Catchment Conversion Rate |
+| :--- | :--- | :--- | :--- | :--- |
+| **Store A (5th Ave)** | Existing | `54.5%` (545 pings) | `49` pings | **9.0%** |
+| **Store B (6th Ave)** | Proposed | `45.5%` (455 pings) | `48` pings | **10.5%** |
+
+#### Cannibalization & Overlap Analysis
+
+* **Proposed Corridor Reach:** **402 pings (40.2%)** map closest to the *Proposed 6th Ave* site within a 2,500m radius, with an average distance of **1,282.7 meters**.
+* **Strategic Takeaway:** Store B demonstrates a slightly higher localized catchment rate (**10.5%**) than Store A (**9.0%**). However, the high volume of traffic flowing between 5th Ave and 6th Ave indicates significant trajectory overlap. Store B risks intercepting existing customer flows from 5th Ave rather than drawing exclusively net-new market share, warranting careful commuter trajectory tracking before final site acquisition.
+
+---
+
+### 4. Temporal Dynamics & Commuter Window Segmentation
+
+Analyzing footfall across hourly buckets reveals distinct operational demand windows across the day:
+
+| Commuter Window | Hour Range | Ping Count | Proportion (%) | Primary Dynamics & Operational Impact |
+| :--- | :--- | :--- | :--- | :--- |
+| **Midday Peak** | 11:00 – 16:00 | 344 | **34.4%** | Peak lunchtime foot traffic and retail dining movement. |
+| **Morning Commute** | 06:00 – 10:00 | 316 | **31.6%** | High-density transit corridor movement; peak hours at 08:00 (68 pings) and 10:00 (72 pings). |
+| **Evening Rush** | 17:00 – 21:00 | 284 | **28.4%** | Post-work travel and evening shopping; 179 pings occur within 1,500m of store locations. |
+| **Off-Peak** | 22:00 – 05:00 | 56 | **5.6%** | Low residential baseline activity. |
+
+* **Strategic Takeaway:** Traffic is heavily concentrated between **06:00 and 21:00 (94.4% of total volume)**. Retail concepts targeting morning coffee commuters or lunchtime quick-service dining stand to benefit most from these specific spatial corridors.
+
+---
+
+### 5. Zonal Footfall Profiling
+
+Comparing commercial zoning definitions against mobility distributions highlights how urban land-use dictates footfall types:
+
+* **Flatiron Retail District** *(Mixed-Use Commercial / Shopping District)*
+  * **Volume:** **536 pings (53.6%)**
+  * **Footfall Profile:** Driven by retail shoppers, evening leisure, and mixed pedestrian traffic.
+* **Midtown South Commercial** *(High-Density Commercial / Transit Hub & Office Corridor)*
+  * **Volume:** **464 pings (46.4%)**
+  * **Footfall Profile:** Driven by office workers, morning transit routes, and structured lunch breaks.
+
 # TASK IV
 ## 📊 Executive Power BI Dashboard & Visual Analytics
 
