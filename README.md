@@ -163,6 +163,14 @@ Comparing commercial zoning definitions against mobility distributions highlight
   * **Volume:** **464 pings (46.4%)**
   * **Footfall Profile:** Driven by office workers, morning transit routes, and structured lunch breaks.
 
+### 💡 Key Strategic Recommendations
+
+| Recommendation | Action Item | Rationale & Analytical Basis |
+| :--- | :--- | :--- |
+| **1. Conditional Expansion (Store B — 6th Ave)** | Proceed with site evaluation contingent on origin-destination (O-D) trajectory tracking. | Offers a higher localized 500m catchment rate (`10.5%` vs. `9.0%` at 5th Ave), but corridor overlap risks cannibalizing existing 5th Ave footfall rather than capturing net-new west-side transit traffic. |
+| **2. Shift & Inventory Optimization** | Align staffing, prep, and restocking with peak demand windows (`07:00–10:00` and `12:00–14:00`). | Captures the Morning Commute and Midday Peak surges, where footfall is heavily concentrated (`94.4%` of daily pings occur between `06:00` and `21:00`). |
+| **3. Spatial Catchment Filtering** | Enforce a $\le 500\text{m}$ walking catchment filter across future site models. | Separates high-intent pedestrian visits (`9.7%` of pings) from pass-by and transit corridor noise (`90.3%`), improving unit-economic forecasts. |
+
 # TASK IV
 ## 📊 Executive Power BI Dashboard & Visual Analytics
 
