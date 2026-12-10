@@ -174,5 +174,32 @@ Comparing commercial zoning definitions against mobility distributions highlight
 # TASK IV
 ## 📊 Executive Power BI Dashboard & Visual Analytics
 
+To translate hyper-local mobility pings into actionable site-selection intelligence, an interactive **Power BI Dashboard** was built on top of the cleaned `Mobility_Data` layer (`geo_pulse_cleaned_dataset.xlsx`). The dashboard enables retail expansion teams to compare existing store performance against proposed locations across spatial, temporal, and catchment dimensions.
+
+---
+
+### 🏛️ Dashboard Architecture & Key Visuals
+
+1. **Top-Level KPI Header (Footfall Pulse):**
+   * **Total Mobility Pings:** Tracks total spatial signal volume (**1,000 pings** across the 06:00–22:59 window).
+   * **Unique Devices Tracked:** Measures distinct consumer reach (**50 unique devices**).
+   * **Catchment Penetration Rate:** Highlights the share of pings falling inside target store trade areas (**9.7%** / **97 catchment pings**).
+   * **Average Distance to Nearest Store:** Monitors proximity spread (**1,552.0 m** mean; **1,425.7 m** median).
+
+2. **Geospatial & Site Comparison Visuals:**
+   * **Spatial Footprint Map:** Plots exact `latitude` and `longitude` coordinates colored by `nearest_store_name` and filtered by `horizontal_accuracy` (2.0 m–15.0 m) to isolate high-precision footfall clusters.
+   * **Existing vs. Proposed Store Comparison:** Contrasts **Store A - 5th Ave (EXISTING)** (**545 pings**, **49** catchment pings, **1,605.2 m** avg distance) against **Store B - Proposed 6th Ave (PROPOSED)** (**455 pings**, **48** catchment pings, **1,488.2 m** avg distance) to validate site viability.
+
+3. **Temporal & Zone Intelligence:**
+   * **Time-Period & Hourly Distribution:** Tracks traffic surges across **Midday (344 pings)**, **Morning Commute (316)**, **Evening Rush (284)**, and **Off-Peak (56)**, alongside hourly peaks (`event_hour` 7–10 and 13).
+   * **Commercial Zone Breakdown:** Evaluates footfall density across **Flatiron Retail District** (**536 pings**) and **Midtown South Commercial** (**464 pings**).
+
+---
+
+### 🎛️ Interactive Slicers
+* **Store & Status (`nearest_store_name`, `nearest_store_status`):** Isolate existing vs. proposed store trade areas.
+* **Commercial Zone & Time Period (`zone_name`, `time_period`):** Analyze rush-hour vs. midday footfall shifts.
+* **Catchment Filter (`is_within_catchment`):** Focus exclusively on high-intent traffic inside the store catchment radius.
+
 # TASK V
 ## Summary & Recommendations
