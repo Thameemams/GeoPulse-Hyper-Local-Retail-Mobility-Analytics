@@ -187,7 +187,7 @@ To translate hyper-local mobility pings into actionable site-selection intellige
    * **Average Distance to Nearest Store:** Monitors proximity spread (**1,552.0 m** mean; **1,425.7 m** median).
 
 2. **Geospatial & Site Comparison Visuals:**
-   * **Spatial Footprint Map:** Plots exact `latitude` and `longitude` coordinates colored by `nearest_store_name` and filtered by `horizontal_accuracy` (2.0 m–15.0 m) to isolate high-precision footfall clusters.
+   * **GPS Ping Footprint: Longitude vs. Latitude by Nearest Store:** Plots exact `latitude` and `longitude` coordinates colored by `nearest_store_name`. 
    * **Existing vs. Proposed Store Comparison:** Contrasts **Store A - 5th Ave (EXISTING)** (**545 pings**, **49** catchment pings, **1,605.2 m** avg distance) against **Store B - Proposed 6th Ave (PROPOSED)** (**455 pings**, **48** catchment pings, **1,488.2 m** avg distance) to validate site viability.
 
 3. **Temporal & Zone Intelligence:**
