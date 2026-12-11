@@ -203,3 +203,18 @@ To translate hyper-local mobility pings into actionable site-selection intellige
 
 # TASK V
 ## Summary & Recommendations
+
+## Project Summary
+
+* **Core Objective:** Built **GeoPulse**, a hyper-local retail mobility analytics workflow in Python and Power BI that evaluates dynamic GPS footfall, store catchment reach, commuter time windows, and intra-brand cannibalization risk across Midtown South and Flatiron (`1,000` cleaned pings across `50` unique devices).
+* **Data Quality & Preprocessing:** Deduplicated records on `ping_id`, validated coordinate bounds and GPS precision (`2.0 m` to `15.0 m`, mean `8.5 m`, all pings `<= 20.0 m`), standardized string fields and store statuses (`EXISTING`: `545` pings / `54.5%`; `PROPOSED`: `455` pings / `45.5%`), and engineered temporal buckets (`event_date`, `event_hour`, `hour_bucket`, `time_period`).
+* **Catchment & Cannibalization Findings:** Only `97` pings (`9.7%`) fall within a `500.0 m` store catchment (`49` pings / `9.0%` conversion at **Store A - 5th Ave** vs. `48` pings / `10.5%` at **Store B - Proposed 6th Ave**), while `402` pings (`40.2%`) lie within `2,500.0 m` of the proposed site (mean distance `1,282.7 m`), signaling potential movement overlap between 5th Ave and 6th Ave.
+* **Temporal & Zonal Patterns:** Pedestrian activity concentrates heavily between `06:00` and `21:00` (`94.4%` of pings), led by **Midday** (`11:00–16:00`, `344` pings / `34.4%`), **Morning Commute** (`06:00–10:00`, `316` pings / `31.6%`, peaking at `10:00` with `72` pings and `08:00` with `68` pings), and **Evening Rush** (`17:00–21:00`, `284` pings / `28.4%`), split across **Flatiron Retail District** (`536` pings / `53.6%`) and **Midtown South Commercial** (`464` pings / `46.4%`).
+* **Visual Analytics:** Delivered an interactive Power BI dashboard (`Mobility_Data`) with KPI cards, a spatial footprint plot, existing-versus-proposed store comparisons, hourly/time-period charts, zoning breakdowns, and slicers for store status, zone, time period, and catchment status.
+
+## Recommendations
+
+* **Conditional Evaluation for Store B (Proposed 6th Ave):** Proceed with site evaluation only after verifying origin-destination (O-D) device trajectories between 5th Ave and 6th Ave; despite a slightly higher `500.0 m` catchment share (`10.5%` vs. `9.0%`), corridor overlap could cannibalize existing **Store A - 5th Ave** traffic rather than generate net-new demand.
+* **Enforce a 500-Meter Catchment Filter:** Use `is_within_catchment == True` (`<= 500.0 m`) as a baseline filter in site-viability and revenue models so pass-by city movement (`90.3%` of pings) does not inflate projected store walk-ins.
+* **Align Staffing & Operations with Peak Windows:** Schedule peak staffing, prep, and inventory replenishment around morning and midday demand surges (`07:00–10:00` and `12:00–14:00`), while tailoring offerings to office/transit commuters in **Midtown South Commercial** and retail/evening shoppers in **Flatiron Retail District**.
+* **Expand Multi-Day & Trajectory Tracking:** Extend data collection beyond a single day and track multi-ping device paths over time to distinguish true repeat cannibalization from independent corridor visits.
